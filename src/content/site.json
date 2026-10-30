@@ -1,10 +1,10 @@
 [
   {
     "id": "settings",
-    "brand": "marby",
-    "tagline": "Boutique residential brokerage",
+    "brand": "Cabañas Alpinas",
+    "tagline": "Ecoparque El Limo",
     "consultation": {
-      "label": "Get a consultation",
+      "label": "Contáctanos",
       "href": "/contact"
     },
     "menu": [
@@ -110,7 +110,7 @@
     "id": "home",
     "hero": {
       "title": "Cabañas Alpinas",
-      "text": "Despierta en las montañas, rodeado de naturaleza y tranquilidad. Descubre nuestras cabañas alpinas, un refugio perfecto para escapar del bullicio de la ciudad y disfrutar de la serenidad de la montaña.",
+      "text": "Despierta en las montañas, vive la serenidad.",
       "video": "/assets/hero.mp4",
       "poster": "/assets/site/TBN2T3SDKf7U2Zk9enRTbFXuNo.webp"
     },
