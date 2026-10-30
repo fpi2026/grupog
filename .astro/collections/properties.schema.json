@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "for sale",
+        "for rent"
+      ]
+    },
+    "image": {
+      "type": "string"
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "secondaryImage": {
+      "type": "string"
+    },
+    "secondaryImageAlt": {
+      "type": "string"
+    },
+    "area": {
+      "type": "string"
+    },
+    "floors": {
+      "type": "string"
+    },
+    "bathrooms": {
+      "type": "string"
+    },
+    "bedrooms": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "buildYear": {
+      "type": "string"
+    },
+    "price": {
+      "type": "string"
+    },
+    "highlights": {
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nearby": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "place",
+          "time"
+        ]
+      }
+    },
+    "gallery": {
+      "type": "object",
+      "properties": {
+        "bedroom": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bathroom": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kitchen": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exterior": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "number",
+    "category",
+    "image",
+    "imageAlt",
+    "secondaryImage",
+    "secondaryImageAlt",
+    "area",
+    "floors",
+    "bathrooms",
+    "bedrooms",
+    "location",
+    "buildYear",
+    "price",
+    "highlights",
+    "nearby",
+    "gallery"
+  ]
+}

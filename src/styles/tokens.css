@@ -61,7 +61,7 @@
   --body-sm: 14px;
   --caption: 12px;
   --caption2: 12px;
-  --wordmark: 80px;
+  --wordmark: 40px;
 }
 
 @media (min-width: 810px) {
@@ -75,7 +75,7 @@
     --body-lg: 14px;
     --caption: 10px;
     --caption2: 10px;
-    --wordmark: 180px;
+    --wordmark: 90px;
   }
 }
 
@@ -91,6 +91,6 @@
     --body-lg: 18px;
     --caption: 12px;
     --caption2: 12px;
-    --wordmark: 280px;
+    --wordmark: 140px;
   }
 }
