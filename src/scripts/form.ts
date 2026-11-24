@@ -1,7 +1,6 @@
 /**
- * Contact form states: loading, then "Thank you" (or "Something went wrong").
- * Posts to PUBLIC_FORM_ENDPOINT when the form has an action; otherwise it only
- * runs the states locally and sends nothing.
+ * Contact form states. A successful state is only shown when the configured
+ * endpoint accepts the inquiry.
  */
 export function initForms() {
   document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
@@ -19,9 +18,7 @@ export function initForms() {
         if (form.getAttribute('action')) {
           const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
           if (!res.ok) throw new Error(String(res.status));
-        } else {
-          await new Promise((r) => setTimeout(r, 900));
-        }
+        } else throw new Error('No form endpoint configured');
         set('success');
         form.reset();
       } catch {

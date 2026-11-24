@@ -1,9 +1,10 @@
 ---
 import Btn from '../Btn.astro';
+import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
 import { site } from '../../lib/site';
 const { services } = await site('home');
 ---
-<section class="services">
+<section class="services" id="actividades">
   <div class="container services__inner">
     <div class="services__head">
       <p class="t-caption2" data-appear>{services.label}</p>
@@ -11,8 +12,8 @@ const { services } = await site('home');
     </div>
     <div class="services__stack">
       {services.items.map((s: any, i: number) => (
-        <a class="svc hover-target" href={s.href} data-appear={i === 0 ? '' : undefined} style={i === 0 ? '--appear-delay:0.2s;--appear-ease:var(--ease-inout)' : undefined}>
-          <img class="svc__img" src={s.image} alt="Service card property image" loading="lazy" />
+        <article class="svc" data-appear={i === 0 ? '' : undefined} style={i === 0 ? '--appear-delay:0.2s;--appear-ease:var(--ease-inout)' : undefined}>
+          <PhotoPlaceholder class="svc__img" label={s.imageAlt} />
           <div class="svc__card">
             <div class="svc__progress">
               <span class="svc__line"></span>
@@ -21,9 +22,9 @@ const { services } = await site('home');
             <p class="t-body-sm c-300">{s.label}</p>
             <h3 class="t-h3">{s.title}</h3>
             <div class="svc__text"><p class="t-body-sm">{s.text}</p></div>
-            <Btn label={s.button} variant="secondary" />
+            <Btn label={s.button} variant="secondary" href="#reserva" />
           </div>
-        </a>
+        </article>
       ))}
     </div>
   </div>
@@ -41,7 +42,7 @@ const { services } = await site('home');
     align-items: center;
     gap: 20px;
   }
-  .svc__img { flex: 1 1 0; min-width: 0; height: 500px; object-fit: cover; border-radius: 8px; }
+  :global(.svc__img) { flex: 1 1 0; min-width: 0; height: 500px; border-radius: 8px; }
   .svc__card {
     flex: 1 1 0;
     min-width: 0;
@@ -67,7 +68,7 @@ const { services } = await site('home');
     .svc { height: auto; flex-direction: column; }
     .svc:nth-child(3) { top: 120px; }
     .svc__img, .svc__card { flex: none; width: 100%; }
-    .svc__img { height: 260px; }
+    :global(.svc__img) { height: 260px; }
     .svc__card { height: auto; }
     .svc__text { flex: none; height: 340px; }
   }

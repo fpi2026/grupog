@@ -1,0 +1,43 @@
+---
+interface Props {
+  label: string;
+  'class'?: string;
+}
+const { label, class: className = '', ...rest } = Astro.props;
+---
+<div class:list={['photo-placeholder', className]} role="img" aria-label={label} {...rest}>
+  <span class="photo-placeholder__mark" aria-hidden="true">＋</span>
+  <span class="photo-placeholder__label">Foto pendiente</span>
+</div>
+<style>
+  .photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 120px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 82% 16%, rgba(255, 255, 255, .62), transparent 34%),
+      linear-gradient(145deg, #e7e8dd, #c8d0bf 58%, #a8b5a2);
+    color: #39443a;
+    text-align: center;
+  }
+  .photo-placeholder__mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .photo-placeholder__label {
+    max-width: 85%;
+    font: 500 12px/1.4 var(--font-caption);
+    letter-spacing: .04em;
+  }
+</style>

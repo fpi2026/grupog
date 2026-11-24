@@ -1,6 +1,7 @@
 ---
 import Btn from './Btn.astro';
 import Icon from './Icon.astro';
+import PhotoPlaceholder from './ui/PhotoPlaceholder.astro';
 import { site } from '../lib/site';
 
 interface Props { withForm?: boolean }
@@ -12,8 +13,8 @@ const c = s.contact;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 ---
 {withForm && (
-  <section class="contact" data-dark>
-    <img class="contact__bg" src={c.image} alt="" loading="lazy" decoding="async" />
+  <section class="contact" id="reserva" data-dark>
+    <PhotoPlaceholder class="contact__bg" label="Espacio para fotografía del Ecoparque El Limo" />
     <div class="contact__scrim" aria-hidden="true"></div>
     <div class="container contact__inner">
       <div class="contact__head">
@@ -27,7 +28,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
         <form class="contact__form glass" action={endpoint || undefined} method="post" data-form data-appear style="--appear-delay:0.3s">
           <label class="field">
             <span class="t-body-sm c-300">{c.fields.name}</span>
-            <input type="text" name="name" autocomplete="name" />
+            <input type="text" name="name" autocomplete="name" required />
           </label>
           <label class="field">
             <span class="t-body-sm c-300">{c.fields.email}</span>
@@ -35,14 +36,18 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
           </label>
           <label class="field">
             <span class="t-body-sm c-300">{c.fields.message}</span>
-            <textarea name="message" rows="3"></textarea>
+            <textarea name="message" rows="3" required></textarea>
           </label>
           <button class="submit" type="submit" data-state="idle">
-            <span class="submit__label btn__label" data-label-idle={c.submit} data-label-success={c.fields.success} data-label-error={c.fields.error}>{c.submit}</span>
+            <span class="submit__label btn__label" role="status" aria-live="polite" data-label-idle={c.submit} data-label-success={c.fields.success} data-label-error={c.fields.error}>{c.submit}</span>
             <span class="submit__icon btn__icon"><Icon name="arrow" /></span>
             <span class="submit__spinner" aria-hidden="true"></span>
           </button>
         </form>
+      </div>
+      <div class="contact__direct" data-appear style="--appear-delay:0.4s">
+        <a class="t-body-sm c-50" href={`mailto:${c.email}`}>{c.email}</a>
+        <a class="t-body-sm c-50" href={`tel:${c.tel}`}>{c.phone}</a>
       </div>
     </div>
   </section>
@@ -91,7 +96,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
     align-items: center;
     overflow: clip;
   }
-  .contact__bg {
+  :global(.contact__bg) {
     position: absolute;
     inset: -116px -122px;
     width: calc(100% + 244px);
@@ -110,6 +115,8 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
   .contact__title { flex: 1; max-width: 460px; display: flex; flex-direction: column; gap: 12px; }
   .contact__text { flex: 1; max-width: 460px; }
   .contact__row { display: flex; justify-content: flex-end; }
+  .contact__direct { position: relative; display: flex; justify-content: flex-end; gap: 24px; }
+  .contact__direct a { text-underline-offset: 3px; }
   .contact__form {
     width: 460px;
     max-width: 100%;
@@ -190,6 +197,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
     .contact__head { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
     .contact__title, .contact__text { max-width: none; width: 100%; }
     .contact__form { width: 100%; }
+    .contact__direct { justify-content: flex-start; flex-direction: column; gap: 8px; }
     .footer__top { flex-direction: column; }
     .footer__links { justify-content: flex-start; flex-wrap: wrap; }
     .footer__bottom { flex-direction: column; }
