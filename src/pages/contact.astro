@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/sections/PageHeader.astro';
-import Offices from '../components/sections/Offices.astro';
-import Faq from '../components/sections/Faq.astro';
+import EncabezadoPagina from '../components/sections/EncabezadoPagina.astro';
+import DatosContacto from '../components/sections/DatosContacto.astro';
+import PreguntasFrecuentes from '../components/sections/PreguntasFrecuentes.astro';
 import { site } from '../lib/site';
 const contact = await site('contact');
 ---
@@ -10,7 +10,7 @@ const contact = await site('contact');
   title="Contact Marby — Get in Touch"
   description="Ready to find your next property? Reach out to the Marby team for a free consultation. We're here to guide you through every step of the process."
 >
-  <PageHeader label={contact.header.label} title={contact.header.title} />
-  <Offices />
-  <Faq />
+  <EncabezadoPagina label={contact.header.label} title={contact.header.title} />
+  <DatosContacto />
+  <PreguntasFrecuentes />
 </Base>

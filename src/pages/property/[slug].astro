@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
 import Icon from '../../components/Icon.astro';
-import Faq from '../../components/sections/Faq.astro';
+import PreguntasFrecuentes from '../../components/sections/PreguntasFrecuentes.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../lib/site';
 
@@ -116,7 +116,7 @@ const map = `https://maps.google.com/maps?q=${encodeURIComponent(d.location)}&z=
     </div>
   </section>
 
-  <Faq set="property" imageAlt={prop.faqImageAlt} fill tightPhone rowOnTablet />
+  <PreguntasFrecuentes set="property" imageAlt={prop.faqImageAlt} fill tightPhone rowOnTablet />
 
   {rooms.length > 0 && (
     <div class="gallery" hidden data-gallery role="dialog" aria-modal="true" aria-label={`${d.name} photos`}>

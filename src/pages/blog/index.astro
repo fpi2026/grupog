@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/sections/PageHeader.astro';
+import EncabezadoPagina from '../../components/sections/EncabezadoPagina.astro';
 import ArticleCard from '../../components/ui/ArticleCard.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../lib/site';
@@ -11,7 +11,7 @@ const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data
   title="Real Estate Insights & News — Marby Blog"
   description="Expert advice on buying, selling, and investing in real estate. Stay up to date with market trends, property guides, and lifestyle inspiration from Marby."
 >
-  <PageHeader label={blog.header.label} title={blog.header.title} labelClass="t-caption" />
+  <EncabezadoPagina label={blog.header.label} title={blog.header.title} labelClass="t-caption" />
   <section class="bgrid" data-filter>
     <div class="bgrid__tabs" data-appear="mount" style="--appear-delay:0.4s;--appear-y:150px" role="group" aria-label="Filter by category">
       <button class="tab" type="button" data-filter-tab="" aria-pressed="true">{blog.all}</button>

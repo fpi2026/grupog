@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/sections/PageHeader.astro';
-import AboutVision from '../components/sections/AboutVision.astro';
-import AboutYears from '../components/sections/AboutYears.astro';
-import AboutBeliefs from '../components/sections/AboutBeliefs.astro';
-import Faq from '../components/sections/Faq.astro';
+import EncabezadoPagina from '../components/sections/EncabezadoPagina.astro';
+import MisionVision from '../components/sections/MisionVision.astro';
+import HistoriaTrayectoria from '../components/sections/HistoriaTrayectoria.astro';
+import Creencias from '../components/sections/Creencias.astro';
+import PreguntasFrecuentes from '../components/sections/PreguntasFrecuentes.astro';
 import { site } from '../lib/site';
 const about = await site('about');
 ---
@@ -12,9 +12,9 @@ const about = await site('about');
   title="About Marby — Our Story & Real Estate Expertise"
   description="Meet the Marby team — experienced real estate professionals dedicated to helping you buy, sell, and invest with confidence. Learn about our values and approach."
 >
-  <PageHeader label={about.header.label} title={about.header.title} />
-  <AboutVision />
-  <AboutYears />
-  <AboutBeliefs />
-  <Faq />
+  <EncabezadoPagina label={about.header.label} title={about.header.title} />
+  <MisionVision />
+  <HistoriaTrayectoria />
+  <Creencias />
+  <PreguntasFrecuentes />
 </Base>

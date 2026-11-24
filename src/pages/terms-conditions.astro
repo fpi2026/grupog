@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/sections/PageHeader.astro';
+import EncabezadoPagina from '../components/sections/EncabezadoPagina.astro';
 import { site } from '../lib/site';
 const t = await site('terms');
 ---
 <Base title="Terms & Conditions | Marby" description="Read the terms and conditions for using the Marby website.">
-  <PageHeader label={t.label} title={t.title} />
+  <EncabezadoPagina label={t.label} title={t.title} />
   <section class="terms" data-appear="mount" style="--appear-delay:0.6s">
     <div class="terms__text">
       {t.sections.map((s: any) => (

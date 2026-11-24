@@ -7,6 +7,7 @@ import '@fontsource/onest/500.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import ReservasConsultas from '../components/sections/ReservasConsultas.astro';
 import StoreBadge from '../components/StoreBadge.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
@@ -47,7 +48,8 @@ const analytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true';
     <main>
       <slot />
     </main>
-    <Footer withForm={withForm} />
+    {withForm && <ReservasConsultas />}
+    <Footer />
     <StoreBadge />
 
     <a class="wa" href="https://wa.me/50375683400?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20caba%C3%B1as" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
