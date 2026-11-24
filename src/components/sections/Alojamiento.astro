@@ -14,6 +14,9 @@ const { about } = await site('home');
       <div class="about__col about__col--text">
         <h2 class="t-h2" data-appear style="--appear-delay:0.2s">{about.title}</h2>
         <p class="t-body-sm" data-appear style="--appear-delay:0.3s">{about.text}</p>
+        <ul class="about__amenities" data-appear style="--appear-delay:0.35s">
+          {about.amenities.map((amenity: string) => <li class="t-caption2">{amenity}</li>)}
+        </ul>
         <div data-appear style="--appear-delay:0.4s"><Btn label={about.cta.label} href={about.cta.href} /></div>
       </div>
     </div>
@@ -36,6 +39,8 @@ const { about } = await site('home');
   .about__top { display: flex; gap: 20px; }
   .about__col { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
   .about__col--text { max-width: 460px; }
+  .about__amenities { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .about__amenities li { padding: 8px 12px; border-radius: 999px; background: var(--ink-50); }
   :global(.about__img) { width: 473px; max-width: 100%; height: 234px; border-radius: 8px; }
   .about__stats { display: flex; gap: 20px; }
   .stat { flex: 1 1 0; display: flex; flex-direction: column; gap: 80px; padding: 20px; border-radius: 8px; background: var(--ink-50); }

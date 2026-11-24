@@ -1,0 +1,25 @@
+---
+import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
+import { site } from '../../lib/site';
+const { trails } = await site('home');
+---
+<section class="trails section" id="senderos">
+  <div class="container trails__inner">
+    <div class="trails__copy">
+      <p class="t-caption2" data-appear>{trails.label}</p>
+      <h2 class="t-h2" data-appear style="--appear-delay:0.1s">{trails.title}</h2>
+      <p class="t-body-sm" data-appear style="--appear-delay:0.2s">{trails.text}</p>
+    </div>
+    <PhotoPlaceholder class="trails__image" label={trails.imageAlt} data-appear style="--appear-delay:0.25s" />
+  </div>
+</section>
+<style>
+  .trails { background: var(--ink-50); }
+  .trails__inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
+  .trails__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  :global(.trails__image) { width: 100%; min-height: 360px; border-radius: 8px; }
+  @media (max-width: 809.98px) {
+    .trails__inner { grid-template-columns: 1fr; gap: 24px; }
+    :global(.trails__image) { min-height: 260px; }
+  }
+</style>

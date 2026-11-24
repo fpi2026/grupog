@@ -139,7 +139,7 @@ html.js [data-appear].is-in {
 
 /* ---------- section shells ---------- */
 html { scroll-padding-top: 84px; }
-#inicio, #alojamiento, #actividades, #galeria, #reserva { scroll-margin-top: 84px; }
+#inicio, #alojamiento, #senderos, #actividades, #galeria, #ubicacion, #reserva { scroll-margin-top: 84px; }
 .section { position: relative; padding-block: var(--section-y); }
 .section-head {
   display: flex;

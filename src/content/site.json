@@ -17,12 +17,20 @@
         "href": "#alojamiento"
       },
       {
+        "label": "Senderos",
+        "href": "#senderos"
+      },
+      {
         "label": "Experiencias",
         "href": "#actividades"
       },
       {
         "label": "Galería",
         "href": "#galeria"
+      },
+      {
+        "label": "Ubicación",
+        "href": "#ubicacion"
       },
       {
         "label": "Reservar",
@@ -64,6 +72,14 @@
             {
               "label": "Galería",
               "href": "#galeria"
+            },
+            {
+              "label": "Senderos",
+              "href": "#senderos"
+            },
+            {
+              "label": "Ubicación",
+              "href": "#ubicacion"
             }
           ]
         },
@@ -122,11 +138,11 @@
       "label": "[ ALOJAMIENTO ]",
       "image": "",
       "imageAlt": "Espacio para fotografía del alojamiento",
-      "title": "Descansa entre montañas",
-      "text": "Combina el encanto alpino con las comodidades modernas. Con capacidad para cinco adultos, las cabañas son ideales para familias o pequeños grupos que desean desconectarse y disfrutar de la serenidad del entorno. El acceso es conveniente para vehículos sedán y microbuses.",
+      "title": "Vive la tranquilidad de la naturaleza",
+      "text": "Vive una experiencia inolvidable en nuestras Cabañas Alpinas, donde la naturaleza, la comodidad y la autenticidad se encuentran. Son una opción para una escapada romántica, una aventura en familia o un viaje con amigos. Cada cabaña tiene cocina, refrigeradora, baño privado y cuatro camas. La capacidad indicada es de hasta cinco adultos. Consulta también por la opción de gastronomía del geoparque.",
       "cta": {
-        "label": "Conoce las experiencias",
-        "href": "#actividades"
+        "label": "Reserva tu estancia",
+        "href": "#reserva"
       },
       "stats": [
         {
@@ -134,6 +150,12 @@
           "value": "5",
           "index": "ADULTOS"
         }
+      ],
+      "amenities": [
+        "Cocina",
+        "Refrigeradora",
+        "Baño privado",
+        "Cuatro camas"
       ]
     },
     "services": {
@@ -278,6 +300,21 @@
           "text": "Architects, contractors, conservators, gardeners — the relationships that make moving in feel less like moving. Yours for the first year."
         }
       ]
+    },
+    "trails": {
+      "label": "[ SENDEROS ]",
+      "title": "Senderos que conectan con la naturaleza",
+      "text": "Los senderos de bosque invitan a caminar y sumergirse en el entorno natural. La experiencia integra baños de bosque para propiciar una conexión más profunda y revitalizante con la naturaleza.",
+      "imageAlt": "Espacio para fotografía de los senderos del bosque"
+    },
+    "location": {
+      "label": "[ UBICACIÓN ]",
+      "title": "Ubicación ideal",
+      "text": "Las Cabañas Alpinas ofrecen un refugio en plena naturaleza, con acceso conveniente para vehículos sedán y microbuses y a pocos minutos de las principales atracciones del parque.",
+      "address": "Cabañas Alpinas El Limo, El Limo",
+      "hours": "7:00 a. m. – 7:00 p. m.",
+      "mapLink": "https://maps.app.goo.gl/6P1nP23CWx3Q9qwW6",
+      "coordinates": "14.4097933,-89.4011502"
     }
   },
   {

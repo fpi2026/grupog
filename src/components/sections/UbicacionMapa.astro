@@ -1,0 +1,46 @@
+---
+import Btn from '../Btn.astro';
+import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
+import { site } from '../../lib/site';
+const { location } = await site('home');
+const apiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_EMBED_API_KEY ?? '';
+const mapUrl = apiKey
+  ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(apiKey)}&q=${encodeURIComponent(location.coordinates)}&zoom=15`
+  : '';
+---
+<section class="location section" id="ubicacion">
+  <div class="container location__inner">
+    <div class="location__copy">
+      <p class="t-caption2" data-appear>{location.label}</p>
+      <h2 class="t-h2" data-appear style="--appear-delay:0.1s">{location.title}</h2>
+      <p class="t-body-sm" data-appear style="--appear-delay:0.2s">{location.text}</p>
+      <div class="location__details" data-appear style="--appear-delay:0.3s">
+        <div><p class="t-caption2">Dirección</p><p class="t-body-sm">{location.address}</p></div>
+        <div><p class="t-caption2">Horario</p><p class="t-body-sm">{location.hours}</p></div>
+      </div>
+      <Btn label="Abrir en Google Maps" href={location.mapLink} target="_blank" rel="noreferrer" />
+    </div>
+    {mapUrl ? (
+      <iframe class="location__map" src={mapUrl} title="Mapa de ubicación de Cabañas Alpinas El Limo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    ) : (
+      <div class="location__pending">
+        <PhotoPlaceholder class="location__placeholder" label="Mapa interactivo pendiente de configurar" />
+        <p class="t-caption">El mapa se activará al configurar la clave de Google Maps.</p>
+      </div>
+    )}
+  </div>
+</section>
+<style>
+  .location { background: var(--white); }
+  .location__inner { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 40px; }
+  .location__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .location__details { display: grid; gap: 16px; padding-block: 8px; }
+  .location__details > div { display: grid; gap: 6px; }
+  .location__map { width: 100%; min-height: 420px; border: 0; border-radius: 8px; }
+  .location__pending { display: grid; gap: 8px; }
+  :global(.location__placeholder) { width: 100%; min-height: 420px; border-radius: 8px; }
+  @media (max-width: 809.98px) {
+    .location__inner { grid-template-columns: 1fr; gap: 24px; }
+    .location__map, :global(.location__placeholder) { min-height: 320px; }
+  }
+</style>
