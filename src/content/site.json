@@ -33,13 +33,13 @@
       {
         "label": "Instagram",
         "footerLabel": "Instagram",
-        "icon": "/instagram.png",
+        "icon": "/instagram.svg",
         "href": "https://www.instagram.com/geoparquelimo/"
       },
       {
         "label": "Facebook",
         "footerLabel": "Facebook",
-        "icon": "/facebook.png",
+        "icon": "/facebook.svg",
         "href": "https://www.facebook.com/cascada.limo/?locale=es_LA"
       }
     ],

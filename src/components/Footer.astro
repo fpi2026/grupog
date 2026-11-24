@@ -24,10 +24,6 @@ const s = await site('settings');
               </li>
             ))}
           </ul>
-          <p class="footer__credits t-caption c-200">
-            <a href="https://www.flaticon.es/iconos-gratis/logotipo-de-instagram" title="logotipo de instagram iconos" target="_blank" rel="noreferrer">Logotipo de Instagram</a> iconos creados por Magnific - Flaticon.
-            <a href="https://www.flaticon.es/iconos-gratis/facebook" title="facebook iconos" target="_blank" rel="noreferrer">Facebook</a> iconos creados por Pixel perfect - Flaticon.
-          </p>
         </div>
         {s.footer.columns.map((col: any) => (
           <div class="footer__col">
@@ -56,8 +52,6 @@ const s = await site('settings');
   .footer__col li { display: flex; }
   .footer__social { display: inline-flex; align-items: center; gap: 10px; }
   .footer__social img { width: 22px; height: 22px; object-fit: contain; border-radius: 5px; }
-  .footer__credits { max-width: 260px; margin: 8px 0 0; line-height: 1.5; }
-  .footer__credits a { text-decoration: underline; text-underline-offset: 2px; }
   .footer__links .link:hover,
   .footer__bottom .link:hover { color: var(--ink-50); }
   .footer__bottom { display: flex; justify-content: space-between; gap: 12px; }
