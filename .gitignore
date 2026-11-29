@@ -1,0 +1,9 @@
+# dependencias (se reinstalan con npm install)
+node_modules/
+
+# archivos que Astro genera solo
+.astro/
+dist/
+
+# variables secretas
+.env

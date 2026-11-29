@@ -22,10 +22,10 @@ export function initNav() {
     openBtn.focus();
   };
 
-  nav.addEventListener('click', (e) => {
-    if ((e.target as Element).closest('[data-stop]')) return;
-    open();
-  });
+  openBtn.addEventListener('click', open);
+  const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 40);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
   menu.querySelector('[data-menu-close]')?.addEventListener('click', close);
   menu.addEventListener('click', (e) => {
     const t = e.target as Element;
