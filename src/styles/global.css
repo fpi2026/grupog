@@ -259,7 +259,7 @@ section[id] { scroll-margin-top: 82px; }
 #reserva {
   background:
     linear-gradient(rgba(22, 30, 20, 0.78), rgba(22, 30, 20, 0.88)),
-    url('/assets/site/elLimo.jpeg') center / cover no-repeat;
+    url('/grupog/assets/site/elLimo.jpeg') center / cover no-repeat;
 }
 #reserva .contact__bg { display: none; }
 #reserva .submit[data-state='idle'] { background: var(--accent); color: #fff; }

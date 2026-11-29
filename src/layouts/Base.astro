@@ -15,6 +15,7 @@ import ReservasConsultas from '../components/sections/ReservasConsultas.astro';
 import StoreBadge from '../components/StoreBadge.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import { withBasePath } from '../lib/paths';
 
 interface Props {
   title: string;
@@ -25,7 +26,7 @@ interface Props {
 }
 const { title, description, image = '/assets/site/TBN2T3SDKf7U2Zk9enRTbFXuNo.webp', withForm = true, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
+const ogImage = new URL(withBasePath(image), Astro.site);
 const analytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true';
 ---
 <!doctype html>
@@ -37,7 +38,7 @@ const analytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === 'true';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBasePath('/favicon.svg')} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

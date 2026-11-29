@@ -1,13 +1,14 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatDate } from '../../lib/site';
+import { withBasePath } from '../../lib/paths';
 interface Props { post: CollectionEntry<'blog'> }
 const { post } = Astro.props;
 const d = post.data;
 ---
-<a class="acard" href={`/blog/${post.id}`} data-filter-item data-tags={d.category} data-name={d.title}>
+<a class="acard" href={withBasePath(`/blog/${post.id}`)} data-filter-item data-tags={d.category} data-name={d.title}>
   <div class="acard__media">
-    <img src={d.image} alt={d.imageAlt} loading="lazy" decoding="async" />
+    <img src={withBasePath(d.image)} alt={d.imageAlt} loading="lazy" decoding="async" />
     <span class="acard__tag t-body-sm">{d.category}</span>
   </div>
   <div class="acard__text">

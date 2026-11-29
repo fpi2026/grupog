@@ -1,14 +1,15 @@
 ---
 import Icon from '../Icon.astro';
+import { withBasePath } from '../../lib/paths';
 import type { CollectionEntry } from 'astro:content';
 interface Props { p: CollectionEntry<'properties'>; eager?: boolean }
 const { p, eager = false } = Astro.props;
 const d = p.data;
 const rows = [['AREA', d.area], ['LOCATION', d.location], ['BEDROOMS', d.bedrooms], ['PRICE', d.price]];
 ---
-<a class="pcard" href={`/property/${p.id}`} data-filter-item data-tags={d.category} data-name={d.name}>
+<a class="pcard" href={withBasePath(`/property/${p.id}`)} data-filter-item data-tags={d.category} data-name={d.name}>
   <div class="pcard__media">
-    <img src={d.image} alt={d.imageAlt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img src={withBasePath(d.image)} alt={d.imageAlt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
     <div class="pcard__bar">
       <span class="pcard__chip t-body-sm c-900">{d.category}</span>
       <span class="btn btn--icon" aria-hidden="true"><span class="btn__icon"><Icon name="arrow" /></span></span>

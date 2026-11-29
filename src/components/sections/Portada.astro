@@ -3,7 +3,7 @@ import { site } from '../../lib/site';
 const { hero } = await site('home');
 ---
 <section class="hero" id="inicio" data-dark>
-  <link rel="preload" as="image" href="/assets/site/elLimo.jpeg" fetchpriority="high" />
+  <link rel="preload" as="image" href="/grupog/assets/site/elLimo.jpeg" fetchpriority="high" />
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__warm" aria-hidden="true"></div>
@@ -43,7 +43,7 @@ const { hero } = await site('home');
   .hero__bg {
     position: absolute;
     inset: 0;
-    background: url('/assets/site/elLimo.jpeg') center 60% / cover no-repeat;
+    background: url('/grupog/assets/site/elLimo.jpeg') center 60% / cover no-repeat;
     filter: brightness(0.75) contrast(1.12) saturate(1.3) sepia(0.15);
     animation: heroZoom 20s ease-in-out infinite alternate;
   }
