@@ -4,7 +4,9 @@ import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
 import { site } from '../../lib/site';
 const s = await site('settings');
 const c = s.contact;
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+// FormSubmit routes inquiries to the contact email. It requires confirming
+// the destination address the first time the form is submitted.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || `https://formsubmit.co/ajax/${encodeURIComponent(c.email)}`;
 ---
 <section class="contact" id="reserva" data-dark>
     <PhotoPlaceholder class="contact__bg" label="Espacio para fotografía del Ecoparque El Limo" />
@@ -19,6 +21,8 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
       </div>
       <div class="contact__row">
         <form class="contact__form glass" action={endpoint || undefined} method="post" data-form data-appear style="--appear-delay:0.3s">
+          <input type="hidden" name="_subject" value="Nueva consulta desde Ecoparque El Limo" />
+          <input type="hidden" name="_captcha" value="false" />
           <label class="field">
             <span class="t-body-sm c-300">{c.fields.name}</span>
             <input type="text" name="name" autocomplete="name" required />
