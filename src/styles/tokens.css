@@ -5,29 +5,31 @@
  * tablet 810-1199px, phone < 810px.
  */
 :root {
-  /* colour */
-  --ink-950: rgb(20, 27, 52);
-  --ink-900: rgb(27, 27, 40);
-  --ink-800: rgb(37, 37, 48);
-  --ink-700: rgb(56, 56, 68);
-  --ink-600: rgb(81, 81, 95);
-  --ink-500: rgb(110, 110, 126);
-  --ink-400: rgb(146, 146, 160);
-  --ink-300: rgb(180, 180, 191);
-  --ink-200: rgb(213, 213, 219);
-  --ink-50: rgb(245, 245, 246);
-  --white: rgb(255, 255, 255);
-  --ink-950-15: rgba(20, 27, 52, 0.15);
-  --ink-50-20: rgba(245, 245, 246, 0.2);
+  /* colour — tema cálido de cabaña */
+  --ink-950: rgb(26, 36, 24);     /* pie de página: verde bosque muy oscuro */
+  --ink-900: rgb(34, 48, 31);     /* títulos: verde bosque */
+  --ink-800: rgb(47, 58, 44);
+  --ink-700: rgb(70, 63, 51);
+  --ink-600: rgb(92, 84, 70);     /* texto normal: café grisáceo */
+  --ink-500: rgb(122, 111, 93);
+  --ink-400: rgb(150, 138, 116);
+  --ink-300: rgb(184, 168, 140);
+  --ink-200: rgb(217, 204, 180);  /* líneas y bordes: arena */
+  --ink-50: rgb(236, 227, 211);   /* tarjetas y etiquetas: beige */
+  --white: rgb(246, 241, 231);    /* fondo de las secciones: crema */
+  --ink-950-15: rgba(26, 36, 24, 0.15);
+  --ink-50-20: rgba(236, 227, 211, 0.2);
   --error: rgb(251, 56, 88);
+  --accent: rgb(217, 119, 46);    /* naranja de los botones */
+  --accent-hover: rgb(232, 135, 59);
 
-  /* glass panels (feature cards, team cards, form, offices) */
-  --glass-cool: linear-gradient(180deg, rgba(20, 27, 52, 0) 0%, rgba(20, 27, 52, 0.15) 100%);
-  --glass-warm: linear-gradient(180deg, rgba(27, 27, 40, 0) 0%, rgba(27, 27, 40, 0.15) 100%);
+  --glass-cool: linear-gradient(180deg, rgba(26, 36, 24, 0) 0%, rgba(26, 36, 24, 0.15) 100%);
+  --glass-warm: linear-gradient(180deg, rgba(34, 48, 31, 0) 0%, rgba(34, 48, 31, 0.15) 100%);
 
   /* fonts */
-  --font-sans: 'Urbanist', system-ui, sans-serif;
-  --font-caption: 'Onest', system-ui, sans-serif;
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+  --font-caption: 'Montserrat', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
 
   /* easing */
   --ease-appear: cubic-bezier(0.12, 0.23, 0.5, 1);

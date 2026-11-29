@@ -10,7 +10,11 @@ const { trails } = await site('home');
       <h2 class="t-h2" data-appear style="--appear-delay:0.1s">{trails.title}</h2>
       <p class="t-body-sm" data-appear style="--appear-delay:0.2s">{trails.text}</p>
     </div>
-    <PhotoPlaceholder class="trails__image" label={trails.imageAlt} data-appear style="--appear-delay:0.25s" />
+    {trails.image ? (
+      <img class="trails__image trails__photo" src={trails.image} alt={trails.imageAlt} loading="lazy" data-appear style="--appear-delay:0.25s" />
+    ) : (
+      <PhotoPlaceholder class="trails__image" label={trails.imageAlt} data-appear style="--appear-delay:0.25s" />
+    )}
   </div>
 </section>
 <style>
@@ -22,4 +26,6 @@ const { trails } = await site('home');
     .trails__inner { grid-template-columns: 1fr; gap: 24px; }
     :global(.trails__image) { min-height: 260px; }
   }
+
+  .trails__photo { height: 360px; object-fit: cover; }
 </style>

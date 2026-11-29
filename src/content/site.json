@@ -136,8 +136,8 @@
     },
     "about": {
       "label": "[ ALOJAMIENTO ]",
-      "image": "",
-      "imageAlt": "Espacio para fotografía del alojamiento",
+      "image": "/assets/site/alojamiento.jpg",
+      "imageAlt": "Cabañas Alpinas en el Ecoparque El Limo, Metapán, El Salvador",
       "title": "Vive la tranquilidad de la naturaleza",
       "text": "Vive una experiencia inolvidable en nuestras Cabañas Alpinas, donde la naturaleza, la comodidad y la autenticidad se encuentran. Son una opción para una escapada romántica, una aventura en familia o un viaje con amigos. Cada cabaña tiene cocina, refrigeradora, baño privado y cuatro camas. La capacidad indicada es de hasta cinco adultos. Consulta también por la opción de gastronomía del geoparque.",
       "cta": {
@@ -166,8 +166,8 @@
           "counter": "/1",
           "label": "Caminata",
           "title": "Bosque Nebuloso",
-          "image": "",
-          "imageAlt": "Espacio para fotografía de la caminata al Bosque Nebuloso",
+          "image": "/assets/site/bosque-nebuloso.jpeg",
+          "imageAlt": "Bosque nuboso cubierto de niebla en El Limo",
           "text": "Actividad opcional de dos días que incluye un ascenso de siete horas. Explora un ecosistema envuelto en niebla, hogar de flora y fauna endémica, dentro del corredor biológico que conecta Guatemala, Honduras y El Salvador y forma parte de la Reserva de la Biosfera Fraternidad Trinacional.",
           "button": "Consultar actividad",
           "href": "#reserva"
@@ -176,8 +176,8 @@
           "counter": "/2",
           "label": "Aventura",
           "title": "Rappel",
-          "image": "",
-          "imageAlt": "Espacio para fotografía de la actividad de rappel",
+          "image": "/assets/site/rappel.jpg",
+          "imageAlt": "Descendiendo por una pared de roca durante la actividad de rappel en El Limo",
           "text": "Desciende paredes de roca y siente la adrenalina mientras te acercas al agua.",
           "button": "Consultar actividad",
           "href": "#reserva"
@@ -186,8 +186,8 @@
           "counter": "/3",
           "label": "Cultura",
           "title": "Museo Geológico",
-          "image": "",
-          "imageAlt": "Espacio para fotografía del Museo Geológico",
+          "image": "/assets/site/museo-geologico.jpg",
+          "imageAlt": "Fósiles en el Museo Geológico de Metapán",
           "text": "Conoce la historia geológica de Metapán y fósiles de más de 150 millones de años, del Cretácico Superior, en el museo del Parque Geoturístico El Limo.",
           "button": "Consultar actividad",
           "href": "#reserva"
@@ -205,22 +205,26 @@
         {
           "title": "Cabañas Alpinas",
           "text": "Alojamiento para familias o grupos pequeños.",
-          "imageAlt": "Espacio para fotografía exterior de las cabañas"
+          "image": "/assets/site/cabanias.jpg",
+          "imageAlt": "Cabañas Alpinas en el Ecoparque El Limo, Metapán, El Salvador"
         },
         {
           "title": "Entorno natural",
           "text": "Descubre la serenidad del paisaje de montaña.",
-          "imageAlt": "Espacio para fotografía del paisaje natural"
+          "image": "/assets/site/entorno-natural.jpg",
+          "imageAlt": "Paisaje de montaña y bosque en El Limo"
         },
         {
           "title": "Bosque Nebuloso",
           "text": "Una experiencia opcional entre niebla y biodiversidad.",
-          "imageAlt": "Espacio para fotografía del Bosque Nebuloso"
+          "image": "/assets/site/nebuloso.jpg",
+          "imageAlt": "Bosque nuboso en El Limo, El Salvador"
         },
         {
           "title": "Museo Geológico",
           "text": "Un recorrido por la historia geológica de Metapán.",
-          "imageAlt": "Espacio para fotografía del Museo Geológico"
+          "image": "/assets/site/geologico.jpg",
+          "imageAlt": "Fósiles en el Museo Geológico de Metapán, El Salvador"
         }
       ]
     },
@@ -305,7 +309,8 @@
       "label": "[ SENDEROS ]",
       "title": "Senderos que conectan con la naturaleza",
       "text": "Los senderos de bosque invitan a caminar y sumergirse en el entorno natural. La experiencia integra baños de bosque para propiciar una conexión más profunda y revitalizante con la naturaleza.",
-      "imageAlt": "Espacio para fotografía de los senderos del bosque"
+      "image": "/assets/site/senderos.jpeg",
+      "imageAlt": "Sendero entre los árboles del bosque de El Limo"
     },
     "location": {
       "label": "[ UBICACIÓN ]",

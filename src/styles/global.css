@@ -236,3 +236,30 @@ html { scroll-padding-top: 84px; }
 
 /* Que la barra fija no tape el inicio de cada sección */
 section[id] { scroll-margin-top: 82px; }
+
+/* ---------- tema cálido: títulos, textos y botones ---------- */
+.t-h1, .t-h2, .t-h3, .t-h4, .t-h5, .t-h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+.t-body-lg, .t-body, .t-body-sm { line-height: 1.6; }
+.t-caption2 { letter-spacing: 0.08em; }
+
+.btn {
+  height: 38px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  gap: 12px;
+}
+.btn__label { font-weight: 600; letter-spacing: 0.04em; }
+.btn--primary { background: var(--accent); color: #fff; transition: background 0.2s ease; }
+.btn--primary:hover { background: var(--accent-hover); }
+
+/* ---------- sección de reservas: fondo oscuro con la foto ---------- */
+#reserva {
+  background:
+    linear-gradient(rgba(22, 30, 20, 0.78), rgba(22, 30, 20, 0.88)),
+    url('/assets/site/elLimo.jpeg') center / cover no-repeat;
+}
+#reserva .contact__bg { display: none; }
+#reserva .submit[data-state='idle'] { background: var(--accent); color: #fff; }

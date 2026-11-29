@@ -13,7 +13,11 @@ const { services } = await site('home');
     <div class="services__stack">
       {services.items.map((s: any, i: number) => (
         <article class="svc" data-appear={i === 0 ? '' : undefined} style={i === 0 ? '--appear-delay:0.2s;--appear-ease:var(--ease-inout)' : undefined}>
-          <PhotoPlaceholder class="svc__img" label={s.imageAlt} />
+          {s.image ? (
+            <img class="svc__img svc__photo" src={s.image} alt={s.imageAlt} loading="lazy" />
+          ) : (
+            <PhotoPlaceholder class="svc__img" label={s.imageAlt} />
+          )}
           <div class="svc__card">
             <div class="svc__progress">
               <span class="svc__line"></span>
@@ -72,4 +76,6 @@ const { services } = await site('home');
     .svc__card { height: auto; }
     .svc__text { flex: none; height: 340px; }
   }
+
+    .svc__photo { object-fit: cover; }
 </style>

@@ -16,7 +16,11 @@ const { listings } = await site('home');
     <div class="listings__grid" data-appear style="--appear-delay:0.3s">
       {listings.items.map((item: any) => (
         <article class="gallery-card">
-          <PhotoPlaceholder class="gallery-card__photo" label={item.imageAlt} />
+          {item.image ? (
+            <img class="gallery-card__photo gallery-card__img" src={item.image} alt={item.imageAlt} loading="lazy" />
+          ) : (
+            <PhotoPlaceholder class="gallery-card__photo" label={item.imageAlt} />
+          )}
           <h3 class="t-h5">{item.title}</h3>
           <p class="t-body-sm">{item.text}</p>
         </article>
@@ -31,4 +35,6 @@ const { listings } = await site('home');
   .gallery-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   :global(.gallery-card__photo) { width: 100%; aspect-ratio: 1.24; border-radius: 8px; }
   @media (max-width: 809.98px) { .listings__grid { grid-template-columns: 1fr; } }
+
+  .gallery-card__img { object-fit: cover; }
 </style>

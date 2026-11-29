@@ -9,7 +9,11 @@ const { about } = await site('home');
     <div class="about__top">
       <div class="about__col">
         <p class="t-caption2" data-appear>{about.label}</p>
-        <PhotoPlaceholder class="about__img" label={about.imageAlt} data-appear style="--appear-delay:0.1s;--appear-dur:var(--spring-04-dur);--appear-ease:var(--spring-04)" />
+        {about.image ? (
+          <img class="about__img about__photo" src={about.image} alt={about.imageAlt} loading="lazy" data-appear style="--appear-delay:0.1s" />
+        ) : (
+          <PhotoPlaceholder class="about__img" label={about.imageAlt} data-appear style="--appear-delay:0.1s;--appear-dur:var(--spring-04-dur);--appear-ease:var(--spring-04)" />
+        )}
       </div>
       <div class="about__col about__col--text">
         <h2 class="t-h2" data-appear style="--appear-delay:0.2s">{about.title}</h2>
@@ -56,4 +60,6 @@ const { about } = await site('home');
     .about__stats { flex-direction: column; }
     .stat { width: 100%; }
   }
+
+  .about__photo { object-fit: cover; }
 </style>
