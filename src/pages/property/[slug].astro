@@ -5,7 +5,6 @@ import Icon from '../../components/Icon.astro';
 import PreguntasFrecuentes from '../../components/sections/PreguntasFrecuentes.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../lib/site';
-import { withBasePath } from '../../lib/paths';
 
 export async function getStaticPaths() {
   const items = await getCollection('properties');
@@ -30,7 +29,7 @@ const map = `https://maps.google.com/maps?q=${encodeURIComponent(d.location)}&z=
 >
   <section class="pd">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a class="t-body-sm link" href={withBasePath('/property')}>{L.crumb}</a>
+      <a class="t-body-sm link" href="/property">{L.crumb}</a>
       <span class="t-body-sm c-300">/</span>
       <span class="t-body-sm c-900 crumbs__current">{d.name}</span>
     </nav>
@@ -43,12 +42,12 @@ const map = `https://maps.google.com/maps?q=${encodeURIComponent(d.location)}&z=
 
       <div class="pd__top">
         <div class="pd__img1" data-appear="mount" style="--appear-delay:0.1s">
-          <img src={withBasePath(d.image)} alt={d.imageAlt} />
+          <img src={d.image} alt={d.imageAlt} />
           <span class="pd__chip t-body-sm">{d.category}</span>
         </div>
         <div class="pd__side">
           <div class="pd__img2" data-appear="mount" style="--appear-delay:0.2s">
-            <img src={withBasePath(d.secondaryImage)} alt={d.secondaryImageAlt} />
+            <img src={d.secondaryImage} alt={d.secondaryImageAlt} />
             {rooms.length > 0 && (
               <button class="viewall" type="button" data-gallery-open>
                 <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><rect x="0.5" y="0.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" /><path d="M3.5 14.5h8a3 3 0 0 0 3-3v-8" fill="none" stroke="currentColor" stroke-linecap="round" /></svg>
@@ -135,7 +134,7 @@ const map = `https://maps.google.com/maps?q=${encodeURIComponent(d.location)}&z=
           <section class:list={['room', `room--${r}`]} id={r}>
             <h3 class="t-h3">{L.rooms[r]}</h3>
             <div class="room__grid">
-              {d.gallery[r].map((src) => <img src={withBasePath(src)} alt={`${d.name}, ${L.rooms[r]}`} loading="lazy" data-lightbox />)}
+              {d.gallery[r].map((src) => <img src={src} alt={`${d.name}, ${L.rooms[r]}`} loading="lazy" data-lightbox />)}
             </div>
           </section>
         ))}

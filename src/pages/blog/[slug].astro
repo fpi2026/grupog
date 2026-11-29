@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ui/ArticleCard.astro';
 import { getCollection } from 'astro:content';
 import { site, formatDate } from '../../lib/site';
-import { withBasePath } from '../../lib/paths';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -21,7 +20,7 @@ const d = post.data;
   <article>
     <header class="ahead">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a class="t-body-sm link" href={withBasePath('/blog')}>{blog.crumb}</a>
+        <a class="t-body-sm link" href="/blog">{blog.crumb}</a>
         <span class="t-body-sm c-300">/</span>
         <span class="t-body-sm c-900 crumbs__current">{d.title}</span>
       </nav>
@@ -33,7 +32,7 @@ const d = post.data;
           <p class="t-body-sm" data-appear="mount" style="--appear-delay:0.3s"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></p>
         </div>
       </div>
-      <img class="ahead__banner" src={withBasePath(d.image)} alt={d.imageAlt} data-appear="mount" style="--appear-delay:0.4s" />
+      <img class="ahead__banner" src={d.image} alt={d.imageAlt} data-appear="mount" style="--appear-delay:0.4s" />
     </header>
     <section class="abody">
       <div class="prose abody__content" data-appear set:html={post.rendered?.html} />
