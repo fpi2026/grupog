@@ -6,7 +6,7 @@ export let lenis: Lenis | null = null;
 
 export function initSmooth() {
   if (reduced) return;
-  lenis = new Lenis({ lerp: 0.1, autoRaf: true, anchors: { offset: 0 } });
+    lenis = new Lenis({ lerp: 0.1, autoRaf: true, anchors: { offset: -82 } });
 }
 
 export const lockScroll = (on: boolean) => {

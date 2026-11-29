@@ -10,17 +10,18 @@ const links = [
   { label: 'Nuestras Cabañas', href: '#alojamiento' },
   { label: 'Servicios', href: '#actividades' },
   { label: 'Galería', href: '#galeria' },
-  { label: 'Contacto', href: '#reserva' },
+  { label: 'Ubicación', href: '#ubicacion' },
 ];
 ---
 <header class="nav" data-nav>
   <div class="nav__bar">
-    <a class="nav__logo" href="#inicio">
-      <svg class="nav__tree" viewBox="0 0 24 32" width="26" height="36" fill="currentColor" aria-hidden="true">
-        <path d="M12 0 5 9h4l-6 7h4l-6 8h9v8h4v-8h9l-6-8h4l-6-7h4z" />
-      </svg>
-      <span class="nav__brand">{s.tagline}</span>
-    </a>
+        <a class="nav__logo" href="#inicio">
+          <svg class="nav__tree" viewBox="0 0 24 32" width="26" height="36" fill="currentColor" aria-hidden="true">
+            <path d="M12 0 5 9h4l-6 7h4l-6 8h9v8h4v-8h9l-6-8h4l-6-7h4z" />
+          </svg>
+          <span class="nav__brand">{s.tagline}</span>
+          <span class="destello destello--logo" aria-hidden="true"></span>
+        </a>
 
     <nav class="nav__links" aria-label="Principal">
       {links.map((l, i) => (
@@ -29,7 +30,6 @@ const links = [
     </nav>
 
     <div class="nav__actions">
-      <a class="pill pill--outline" href="#reserva">Contactarnos</a>
       <a class="pill pill--solid" href="#reserva">Reservar</a>
     </div>
 
@@ -78,7 +78,8 @@ const links = [
     gap: 24px;
   }
 
-  .nav__logo { display: flex; align-items: center; gap: 10px; color: #fff; }
+    .nav__logo { position: relative; display: flex; align-items: center; gap: 10px; color: #fff; }
+  .destello--logo { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); }
   .nav__tree { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)); }
   .nav__brand {
     font-family: 'Montserrat', sans-serif;
@@ -116,8 +117,6 @@ const links = [
     transition: transform 0.15s ease, background 0.2s ease;
   }
   .pill:hover { transform: translateY(-1px); }
-  .pill--outline { border: 1.5px solid #fff; }
-  .pill--outline:hover { background: rgba(255, 255, 255, 0.12); }
   .pill--solid { background: #d9772e; }
   .pill--solid:hover { background: #e8873b; }
 

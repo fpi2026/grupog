@@ -3,10 +3,7 @@ import Btn from '../Btn.astro';
 import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
 import { site } from '../../lib/site';
 const { location } = await site('home');
-const apiKey = import.meta.env.PUBLIC_GOOGLE_MAPS_EMBED_API_KEY ?? '';
-const mapUrl = apiKey
-  ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(apiKey)}&q=${encodeURIComponent(location.coordinates)}&zoom=15`
-  : '';
+const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(location.coordinates)}&z=15&output=embed`;
 ---
 <section class="location section" id="ubicacion">
   <div class="container location__inner">
